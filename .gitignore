@@ -1,0 +1,13 @@
+# 编译输出
+target/
+bin/
+out/
+
+# IDE 和系统缓存
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 日志文件
+*.log
