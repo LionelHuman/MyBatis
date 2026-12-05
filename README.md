@@ -1,18 +1,25 @@
-## Getting Started
+# MyBatis 学习与实践
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+本仓库记录学习 MyBatis 框架的核心代码实践，包含以下模块：
 
-## Folder Structure
+## 📦 模块结构
 
-The workspace contains two folders by default, where:
+- **mybatis_001_introduction**：MyBatis 基础入门，包含第一个查询示例、日志配置、注册映射文件等。
+- **mybatis_002_crud**：MyBatis 核心 CRUD 实践，演示通过 Map 传参、POJO 映射、动态 SQL 以及事务提交等操作。
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## 🛠 技术栈
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- Java (JDK 17+)
+- MyBatis 3.x
+- MySQL 8.x
+- Maven
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## 🚀 如何运行
 
-## Dependency Management
+1. 确保本地已安装 MySQL，并创建对应的 `t_car` 表。
+2. 在 `mybatis-config.xml` 中配置好你的数据库连接信息。
+3. 使用 Maven 构建项目，运行测试类（如 `CarMapperTest`）验证功能。
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## 📝 说明
+
+- 本仓库作为个人学习记录，代码持续更新中。
