@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mybatis.mapper.StudentMapper">
+
+    <!-- 8.1 单个简单类型参数：只有一个参数时，#{} 中的名字可以任意写 -->
+    <select id="selectByBirth" resultType="com.mybatis.pojo.Student">
+        select * from t_student where birth = #{birth}
+    </select>
+
+    <!-- 8.1.2 LocalDate 是简单类型，MyBatis 有内置的 TypeHandler，不需要额外配置 -->
+    <select id="selectByBirthLocalDate" resultType="com.mybatis.pojo.Student">
+        select * from t_student where birth = #{birth}
+    </select>
+
+    <!-- 8.2 Map参数：直接使用 Map 的 key 取值 -->
+    <select id="selectByParamMap" resultType="com.mybatis.pojo.Student">
+        select * from t_student where name = #{name} and age = #{age}
+    </select>
+
+    <!-- 8.3 实体类参数：直接使用属性名取值 -->
+    <insert id="insert">
+        insert into t_student(name, age, height, birth, sex)
+        values(#{name}, #{age}, #{height}, #{birth}, #{sex})
+    </insert>
+
+    <!-- 8.3 实体类参数作为查询条件 -->
+    <select id="selectByStudent" resultType="com.mybatis.pojo.Student">
+        select * from t_student where name = #{name} and age = #{age}
+    </select>
+
+    <!-- 8.4 多参数（不使用 @Param）：未注解的多个参数可用 param1、param2（始终可用）。
+         本项目编译开启了 -parameters，因此也可用实际参数名 name、sex；
+         但 arg0、arg1 在开启 -parameters 后不可用。 -->
+    <select id="selectByNameAndSex" resultType="com.mybatis.pojo.Student">
+        select * from t_student where name = #{param1} and sex = #{param2}
+    </select>
+
+    <!-- 8.5 @Param 命名参数：与 @Param 里的名字对应 -->
+    <select id="selectByNameAndAge" resultType="com.mybatis.pojo.Student">
+        select * from t_student where name = #{name} and age = #{age}
+    </select>
+</mapper>

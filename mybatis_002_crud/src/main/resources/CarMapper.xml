@@ -5,16 +5,16 @@
 
 <mapper namespace="car">
     <insert id="insertCar">
-        insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{kk},#{k2},#{k3},#{k4},#{k5})
+        insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{k1},#{k2},#{k3},#{k4},#{k5})
     </insert>
 
     <insert id="insertCarByPOJO" parameterType="com.mybatis.pojo.Car">
-    insert into t_car(car_num,brand,guide_price,produce_time,car_type)
-    values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-</insert>
+        insert into t_car(car_num,brand,guide_price,produce_time,car_type)
+        values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
+    </insert>
 
-    <delete id="deleteByCarNum" parameterType="int">
-        delete from t_car where id=#{SuiBianXie}
+    <delete id="deleteByCarNum">
+        delete from t_car where car_num = #{carNum}
     </delete>
 
     <update id="updateCarByPOJO" parameterType="com.mybatis.pojo.Car">

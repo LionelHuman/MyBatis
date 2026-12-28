@@ -11,7 +11,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
  * @author LionelHuman
  */
 public class SqlSessionUtil {
-    private static SqlSessionFactory sqlSessionFactory;
+    private static final SqlSessionFactory sqlSessionFactory;
 
     /**
      * 类加载时初始化sqlSessionFactory对象
@@ -21,8 +21,12 @@ public class SqlSessionUtil {
             SqlSessionFactoryBuilder sqlSessionFactoryBuilder = new SqlSessionFactoryBuilder();
             sqlSessionFactory = sqlSessionFactoryBuilder.build(Resources.getResourceAsStream("mybatis-config.xml"));
         } catch (Exception e) {
-            e.printStackTrace();
+            // 不要吞掉异常，配置/XML 出错时立刻暴露
+            throw new ExceptionInInitializerError(e);
         }
+    }
+
+    private SqlSessionUtil() {
     }
 
     /**
@@ -31,6 +35,14 @@ public class SqlSessionUtil {
      * @return 新的会话对象
      */
     public static SqlSession openSession() {
-        return sqlSessionFactory.openSession(true);
+        return openSession(true);
+    }
+
+    /**
+     * @param autoCommit true 自动提交；false 时需要手动 commit/rollback
+     * @return 新的会话对象
+     */
+    public static SqlSession openSession(boolean autoCommit) {
+        return sqlSessionFactory.openSession(autoCommit);
     }
 }
